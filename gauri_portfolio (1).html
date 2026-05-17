@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gauri Patil — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--p:#7C3AED;--p2:#A855F7;--p3:#DDD6FE;--gold:#F59E0B;--dark:#08060F;--dark2:#110D1E;--card:rgba(19,16,32,0.8);--white:#FAF9FF;--gray:#A0A0B8;}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--dark);color:var(--white);overflow-x:hidden;cursor:none}
+.cursor{width:10px;height:10px;background:var(--p2);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen}
+.cursor-ring{width:36px;height:36px;border:1.5px solid rgba(168,85,247,0.5);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.12s ease}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 5%;background:rgba(8,6,15,0.7);backdrop-filter:blur(20px);border-bottom:1px solid rgba(124,58,237,0.15)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.3rem;font-style:italic;background:linear-gradient(135deg,var(--p2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:0.78rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;text-decoration:none;color:var(--gray);transition:color 0.2s}
+.nav-links a:hover{color:var(--p2)}
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 5% 4rem;position:relative;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;animation:float 8s ease-in-out infinite}
+.orb1{width:500px;height:500px;background:radial-gradient(circle,rgba(124,58,237,0.25),transparent 70%);right:-100px;top:-100px;animation-delay:0s}
+.orb2{width:400px;height:400px;background:radial-gradient(circle,rgba(245,158,11,0.1),transparent 70%);left:-100px;bottom:0;animation-delay:-3s}
+.orb3{width:300px;height:300px;background:radial-gradient(circle,rgba(168,85,247,0.15),transparent 70%);right:30%;top:30%;animation-delay:-5s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(20px,-20px) scale(1.05)}66%{transform:translate(-15px,15px) scale(0.95)}}
+.hero-inner{position:relative;z-index:1;max-width:800px}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.75rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;border:1px solid rgba(168,85,247,0.3);background:rgba(124,58,237,0.1);padding:0.45rem 1rem;border-radius:100px;color:var(--p3);margin-bottom:2rem;animation:fadeUp 0.7s ease both}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(4rem,10vw,8rem);font-weight:900;line-height:0.95;letter-spacing:-2px;animation:fadeUp 0.7s 0.1s ease both}
+.hero-name .line1{display:block;color:var(--white)}
+.hero-name .line2{display:block;font-style:italic;font-weight:400;background:linear-gradient(135deg,var(--p2) 0%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-tagline{margin-top:2rem;font-size:1.1rem;font-weight:300;line-height:1.8;color:var(--gray);max-width:500px;animation:fadeUp 0.7s 0.2s ease both}
+.hero-cta{margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp 0.7s 0.3s ease both}
+.btn-glow{padding:0.8rem 2rem;border-radius:8px;font-size:0.85rem;font-weight:600;letter-spacing:0.5px;text-decoration:none;cursor:pointer;border:none;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;position:relative;overflow:hidden;transition:transform 0.2s,box-shadow 0.2s;display:inline-block}
+.btn-glow:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(124,58,237,0.4)}
+.btn-ghost{padding:0.8rem 2rem;border-radius:8px;font-size:0.85rem;font-weight:500;text-decoration:none;border:1px solid rgba(168,85,247,0.4);color:var(--p3);transition:all 0.2s;background:transparent}
+.btn-ghost:hover{background:rgba(124,58,237,0.1);border-color:var(--p2)}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--gray);animation:fadeUp 1s 0.8s ease both}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,var(--p2),transparent);animation:scrollAnim 2s ease-in-out infinite}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.section{padding:6rem 5%;position:relative}
+.section-inner{max-width:1200px;margin:0 auto}
+.s-label{font-size:0.7rem;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--p2);display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem}
+.s-label::before{content:'';width:24px;height:1px;background:var(--p2)}
+.s-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.5rem);font-weight:700;line-height:1.15;color:var(--white);margin-bottom:3.5rem}
+.s-title em{font-style:italic;color:var(--p2)}
+.about-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start}
+.about-text{font-size:1.05rem;font-weight:300;line-height:1.9;color:#B0B0C8}
+.about-text p+p{margin-top:1.2rem}
+.about-text strong{color:var(--white);font-weight:500}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stat{padding:1.75rem;border-radius:12px;border:1px solid rgba(124,58,237,0.2);background:var(--card);backdrop-filter:blur(10px);transition:all 0.3s;position:relative;overflow:hidden}
+.stat:hover{border-color:var(--p2);transform:translateY(-3px)}
+.stat-n{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;background:linear-gradient(135deg,var(--p2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.stat-l{font-size:0.8rem;color:var(--gray);margin-top:0.4rem;letter-spacing:0.5px}
+.skills-dark{background:var(--dark2)}
+.skills-wrap{display:flex;flex-wrap:wrap;gap:0.75rem}
+.skill{padding:0.55rem 1.2rem;border-radius:100px;font-size:0.82rem;font-weight:400;border:1px solid rgba(124,58,237,0.25);background:rgba(124,58,237,0.06);color:#C4B5FD;transition:all 0.25s;cursor:default}
+.skill:hover,.skill.hot{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border-color:transparent;transform:translateY(-2px);box-shadow:0 6px 20px rgba(124,58,237,0.3)}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+.proj{border-radius:16px;padding:2rem;border:1px solid rgba(124,58,237,0.15);background:var(--card);backdrop-filter:blur(10px);position:relative;overflow:hidden;transition:all 0.3s}
+.proj:hover{border-color:rgba(124,58,237,0.4);transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,0.4)}
+.proj-num{font-family:'Playfair Display',serif;font-size:4rem;font-weight:900;color:rgba(124,58,237,0.1);position:absolute;top:1rem;right:1.5rem;line-height:1;pointer-events:none}
+.proj-icon{font-size:2.2rem;margin-bottom:1rem}
+.proj-name{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--white);margin-bottom:0.75rem;line-height:1.2}
+.proj-desc{font-size:0.875rem;line-height:1.75;color:var(--gray);margin-bottom:1.5rem}
+.proj-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.proj-tag{font-size:0.7rem;padding:0.25rem 0.65rem;border-radius:4px;background:rgba(124,58,237,0.15);color:var(--p3);font-weight:500;letter-spacing:0.3px}
+.exp-dark{background:var(--dark2)}
+.exp-timeline{position:relative;padding-left:2rem}
+.exp-timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--p),rgba(124,58,237,0.1))}
+.exp-item{position:relative;padding:2rem;margin-bottom:1.5rem;border-radius:12px;border:1px solid rgba(124,58,237,0.15);background:var(--card);backdrop-filter:blur(10px);transition:all 0.3s}
+.exp-item::before{content:'';position:absolute;left:-2.45rem;top:2.25rem;width:10px;height:10px;border-radius:50%;background:var(--p2);border:2px solid var(--dark);box-shadow:0 0 12px rgba(168,85,247,0.6)}
+.exp-item:hover{border-color:rgba(124,58,237,0.4);transform:translateX(4px)}
+.exp-date{font-size:0.75rem;color:var(--p2);letter-spacing:1px;font-weight:500;margin-bottom:0.5rem;text-transform:uppercase}
+.exp-role{font-size:1.1rem;font-weight:600;color:var(--white);margin-bottom:0.25rem}
+.exp-co{font-size:0.85rem;color:var(--gray);margin-bottom:0.75rem}
+.exp-desc{font-size:0.875rem;line-height:1.75;color:#9090A8}
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.cert{padding:1.75rem;border-radius:12px;border:1px solid rgba(124,58,237,0.15);background:var(--card);backdrop-filter:blur(10px);display:flex;gap:1rem;align-items:flex-start;transition:all 0.3s}
+.cert:hover{border-color:var(--p2);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,0.3)}
+.cert-icon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--p),var(--p2));display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.cert-name{font-size:0.9rem;font-weight:600;color:var(--white);margin-bottom:0.3rem;line-height:1.3}
+.cert-meta{font-size:0.75rem;color:var(--gray);line-height:1.5}
+.contact-wrap{max-width:700px;margin:0 auto;text-align:center}
+.contact-wrap .s-label{justify-content:center}
+.contact-wrap .s-label::before{display:none}
+.contact-title{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:900;color:var(--white);margin-bottom:1rem;line-height:1.1}
+.contact-title span{font-style:italic;background:linear-gradient(135deg,var(--p2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.contact-sub{font-size:1rem;color:var(--gray);font-weight:300;line-height:1.8;margin-bottom:3rem}
+.contact-cards{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-bottom:3rem}
+.contact-card{padding:1rem 1.5rem;border-radius:10px;border:1px solid rgba(124,58,237,0.2);background:rgba(124,58,237,0.06);display:flex;align-items:center;gap:0.75rem;text-decoration:none;color:var(--white);font-size:0.88rem;transition:all 0.25s}
+.contact-card:hover{background:rgba(124,58,237,0.15);border-color:var(--p2);transform:translateY(-2px)}
+footer{text-align:center;padding:2rem;border-top:1px solid rgba(124,58,237,0.1);font-size:0.78rem;color:#444}
+footer span{color:var(--p2)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){.about-layout{grid-template-columns:1fr;gap:2.5rem}.nav-links{display:none}.hero-name{font-size:clamp(3rem,12vw,5rem)}.cursor,.cursor-ring{display:none}body{cursor:auto}}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<nav>
+  <div class="nav-logo">Gauri Patil</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+<section class="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="badge-dot"></span>Open to Work &nbsp;·&nbsp; BCA Graduate 2026</div>
+    <h1 class="hero-name"><span class="line1">Gauri</span><span class="line2">Patil.</span></h1>
+    <p class="hero-tagline">Python Developer · AI/ML &amp; Web Development.<br>I build things that solve real problems — from emotion-detecting apps to full eCommerce websites.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-glow">View My Work</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div>Scroll</div>
+</section>
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="reveal"><div class="s-label">About Me</div><h2 class="s-title">Building things that <em>matter</em></h2></div>
+    <div class="about-layout reveal">
+      <div class="about-text">
+        <p>I am a fresh BCA graduate from <strong>Modern College of Arts, Science and Commerce, Pune (2026)</strong>. I genuinely enjoy building things — whether it's training a machine learning model, designing a web interface, or figuring out why a camera feed is lagging.</p>
+        <p>I have completed <strong>two internships</strong> and built <strong>three projects</strong> across AI/ML and full-stack web development. I pick up new tools quickly and I am always looking for the next problem to solve.</p>
+        <p>Currently open to entry-level roles in <strong>AI/ML or web development</strong> — Pune and remote.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-n">3</div><div class="stat-l">Projects Built</div></div>
+        <div class="stat"><div class="stat-n">2</div><div class="stat-l">Internships</div></div>
+        <div class="stat"><div class="stat-n">100</div><div class="stat-l">Hours AI Training</div></div>
+        <div class="stat"><div class="stat-n">90%</div><div class="stat-l">SSC Score</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section skills-dark" id="skills">
+  <div class="section-inner">
+    <div class="reveal"><div class="s-label">Skills</div><h2 class="s-title">What I work <em>with</em></h2></div>
+    <div class="skills-wrap reveal">
+      <span class="skill hot">Python</span><span class="skill hot">Machine Learning</span><span class="skill hot">Deep Learning</span><span class="skill">OpenCV</span><span class="skill">DeepFace</span><span class="skill">Scikit-Learn</span><span class="skill">Pandas</span><span class="skill">NumPy</span><span class="skill hot">PHP</span><span class="skill hot">MySQL</span><span class="skill">JavaScript</span><span class="skill">HTML5</span><span class="skill">CSS3</span><span class="skill">Bootstrap</span><span class="skill">Streamlit</span><span class="skill">CustomTkinter</span><span class="skill">Git</span><span class="skill">VS Code</span>
+    </div>
+  </div>
+</section>
+<section class="section" id="projects">
+  <div class="section-inner">
+    <div class="reveal"><div class="s-label">Projects</div><h2 class="s-title">Things I have <em>built</em></h2></div>
+    <div class="proj-grid reveal">
+      <div class="proj">
+        <div class="proj-num">01</div>
+        <div class="proj-icon">🎵</div>
+        <div class="proj-name">Ambiance AI</div>
+        <div class="proj-desc">Desktop app that reads your facial emotion via webcam and plays matching music — Happy, Sad, Angry, or Neutral. No buttons. Solved camera lag with background threading. Added CLAHE preprocessing for low-light accuracy.</div>
+        <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">DeepFace</span><span class="proj-tag">OpenCV</span><span class="proj-tag">RetinaFace</span><span class="proj-tag">Pygame</span><span class="proj-tag">CustomTkinter</span></div>
+      </div>
+      <div class="proj">
+        <div class="proj-num">02</div>
+        <div class="proj-icon">🛒</div>
+        <div class="proj-name">Happy Hour</div>
+        <div class="proj-desc">Full eCommerce website for flash sales and time-limited deals. Users can register, log in, browse, add to cart, and order. Built a complete admin panel — PHP + MySQL backend.</div>
+        <div class="proj-tags"><span class="proj-tag">HTML</span><span class="proj-tag">CSS</span><span class="proj-tag">JavaScript</span><span class="proj-tag">PHP</span><span class="proj-tag">MySQL</span></div>
+      </div>
+      <div class="proj">
+        <div class="proj-num">03</div>
+        <div class="proj-icon">🔬</div>
+        <div class="proj-name">Cancer Risk Predictor</div>
+        <div class="proj-desc">ML model predicting cancer risk from health data using Random Forest. Preprocessed with StandardScaler. Built a Streamlit web app so anyone can get an instant result — no technical knowledge needed.</div>
+        <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">Scikit-Learn</span><span class="proj-tag">Random Forest</span><span class="proj-tag">Streamlit</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section exp-dark" id="experience">
+  <div class="section-inner">
+    <div class="reveal"><div class="s-label">Experience</div><h2 class="s-title">Where I have <em>worked</em></h2></div>
+    <div class="exp-timeline reveal">
+      <div class="exp-item">
+        <div class="exp-date">Jan – Mar 2026</div>
+        <div class="exp-role">AI Trainee Intern — WAISE Programme</div>
+        <div class="exp-co">Nirmaan Organization · Modern College, Pune</div>
+        <div class="exp-desc">Completed 100 hours of AI training under the Women in AI for Skills and Employability (WAISE) programme. Worked on real AI tasks in a professional setting. Received Excellent grade on completion.</div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-date">May – Jun 2025</div>
+        <div class="exp-role">Web Design and Development Intern</div>
+        <div class="exp-co">iStudio · Remote · ISO 9001:2015 Certified</div>
+        <div class="exp-desc">Worked on live client websites — HTML, CSS, JavaScript. Fixed UI issues and ensured pages worked across all browsers. Received Certificate of Internship and Training on completion.</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="certifications">
+  <div class="section-inner">
+    <div class="reveal"><div class="s-label">Certifications</div><h2 class="s-title">What I am <em>certified</em> in</h2></div>
+    <div class="certs-grid reveal">
+      <div class="cert"><div class="cert-icon">🏅</div><div><div class="cert-name">WAISE Training Completion</div><div class="cert-meta">Nirmaan Organization · Mar 2026<br>100 hours · Performance: Excellent</div></div></div>
+      <div class="cert"><div class="cert-icon">🤖</div><div><div class="cert-name">AI Skills Passport</div><div class="cert-meta">EY &amp; Microsoft · 2026<br>AI Fundamentals &amp; Employability</div></div></div>
+      <div class="cert"><div class="cert-icon">💻</div><div><div class="cert-name">Certificate of Internship &amp; Training</div><div class="cert-meta">iStudio · Jun 2025<br>Cert No: ISWDI1747680</div></div></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="contact">
+  <div class="section-inner">
+    <div class="contact-wrap reveal">
+      <div class="s-label">Contact</div>
+      <h2 class="contact-title">Let's work <span>together</span></h2>
+      <p class="contact-sub">I am currently open to entry-level roles in AI/ML or web development. If you have an opportunity or just want to say hello — reach out!</p>
+      <div class="contact-cards">
+        <a href="mailto:gouripatil0205@gmail.com" class="contact-card">✉️ &nbsp;gouripatil0205@gmail.com</a>
+        <a href="tel:+919168929124" class="contact-card">📱 &nbsp;+91 9168929124</a>
+        <div class="contact-card">📍 &nbsp;Shivajinagar, Pune – 411005</div>
+      </div>
+      <a href="mailto:gouripatil0205@gmail.com" class="btn-glow">Say Hello 👋</a>
+    </div>
+  </div>
+</section>
+<footer>Designed &amp; built with ❤️ &nbsp;·&nbsp; <span>Gauri Prakash Patil</span> &nbsp;·&nbsp; 2026</footer>
+<script>
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px'});
+function animRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}
+animRing();
+document.querySelectorAll('a,button,.proj,.stat,.cert,.skill').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.transform='translate(-50%,-50%) scale(1.8)';ring.style.borderColor='rgba(168,85,247,0.8)'});
+  el.addEventListener('mouseleave',()=>{ring.style.transform='translate(-50%,-50%) scale(1)';ring.style.borderColor='rgba(168,85,247,0.5)'});
+});
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
